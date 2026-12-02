@@ -1,0 +1,9 @@
+# Результат сборки (собирается build.cmd)
+*.exe
+
+# Личные настройки: какие языки отмечены
+settings.ini
+
+# Мусор Windows
+Thumbs.db
+desktop.ini
