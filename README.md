@@ -3,6 +3,8 @@
 A Windows tray app: **Left Alt+Shift** cycles the input language only through the languages you check.
 Other languages stay installed but are skipped (for example, Hebrew when you don't need it right now).
 
+Keywords: keyboard layout switcher, input language switcher, skip / exclude a language from the Alt+Shift (Win+Space) cycle, switch only between two of three languages, Windows 11, Windows 10, system tray, C#, WinForms.
+
 ## Usage
 
 - **Left Alt+Shift** — switch to the next checked language.
@@ -16,6 +18,7 @@ Other languages stay installed but are skipped (for example, Hebrew when you don
   Nothing to install: it uses the .NET Framework 4.8 that ships with Windows.
 - Once in Windows: Text Services and Input Languages → Change Key Sequence —
   set Switch Input Language to anything **but** Left Alt+Shift (e.g. Ctrl+Shift), and Switch Keyboard Layout to Not Assigned.
+- Autostart: put a shortcut to `LangSwitcher.exe` into the Startup folder (Win+R → `shell:startup`). Delete it to turn autostart off.
 
 ## What to change where
 
