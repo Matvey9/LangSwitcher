@@ -1,9 +1,9 @@
-# Результат сборки (собирается build.cmd)
+# Build output (produced by build.cmd)
 *.exe
 
-# Личные настройки: какие языки отмечены
+# Personal settings: which languages are checked
 settings.ini
 
-# Мусор Windows
+# Windows junk
 Thumbs.db
 desktop.ini

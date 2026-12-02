@@ -1,45 +1,45 @@
-﻿# LangSwitcher
+# LangSwitcher
 
-Значок в трее Windows: **Left Alt+Shift** переключает язык ввода только по отмеченным языкам.
-Остальные языки остаются установленными, но в цикл не попадают (например, иврит — пока не нужен).
+A Windows tray app: **Left Alt+Shift** cycles the input language only through the languages you check.
+Other languages stay installed but are skipped (for example, Hebrew when you don't need it right now).
 
-## Как пользоваться
+## Usage
 
-- **Left Alt+Shift** — следующий отмеченный язык.
-- **Клик по глобусу в трее** — меню языков; галочка = язык в цикле. Повторный клик закрывает меню.
-- **Ctrl+Shift** или **Win+Space** — системное переключение по всем языкам (запасной способ).
-- **Выход** — через Диспетчер задач; пункта Exit нет намеренно.
+- **Left Alt+Shift** — switch to the next checked language.
+- **Click the globe in the tray** — language menu; a check mark means the language is in the cycle. Click again to close the menu.
+- **Ctrl+Shift** or **Win+Space** — the built-in Windows switch through all languages (fallback).
+- **Exit** — via Task Manager; there is no Exit menu item on purpose.
 
-## Сборка и установка
+## Build and setup
 
-- `build.cmd` — закрывает запущенную копию, собирает `LangSwitcher.exe` и запускает его.
-  Ничего ставить не нужно: используется встроенный в Windows .NET Framework 4.8.
-- Один раз в Windows: Text Services and Input Languages → Change Key Sequence —
-  Switch Input Language **не** Left Alt+Shift (сейчас Ctrl+Shift), Switch Keyboard Layout — Not Assigned.
+- `build.cmd` — closes the running copy, builds `LangSwitcher.exe` and starts it.
+  Nothing to install: it uses the .NET Framework 4.8 that ships with Windows.
+- Once in Windows: Text Services and Input Languages → Change Key Sequence —
+  set Switch Input Language to anything **but** Left Alt+Shift (e.g. Ctrl+Shift), and Switch Keyboard Layout to Not Assigned.
 
-## Где что менять
+## What to change where
 
-Всё настраиваемое — в `Config.cs`: сочетание клавиш, языки по умолчанию, подъём меню, цвет значка.
-Галочки из меню сохраняются в `settings.ini` рядом с `.exe`.
+Everything configurable is in `Config.cs`: hotkey, default languages, menu offset, icon color.
+Checked languages are saved to `settings.ini` next to the `.exe`.
 
-| Файл | Что внутри |
+| File | Contents |
 | --- | --- |
-| `Config.cs` | Настраиваемые константы |
-| `App.cs` | Запуск, значок в трее, меню |
-| `KeyboardHook.cs` | Ловит сочетание клавиш |
-| `Languages.cs` | Языки и переключение (способ переключения — только в `SwitchTo`) |
-| `Settings.cs` | Чтение и запись `settings.ini` |
-| `TrayIcon.cs` | Рисует глобус |
-| `Native.cs` | Объявления функций Windows |
+| `Config.cs` | Configurable constants |
+| `App.cs` | Startup, tray icon, menu |
+| `KeyboardHook.cs` | Detects the hotkey |
+| `Languages.cs` | Languages and switching (the switching method lives only in `SwitchTo`) |
+| `Settings.cs` | Reads and writes `settings.ini` |
+| `TrayIcon.cs` | Draws the globe icon |
+| `Native.cs` | Windows API declarations |
 
-## Известные ограничения
+## Known limitations
 
-- В поиске «Параметров» Windows (Win+I) Left Alt+Shift не работает — там помогает Ctrl+Shift.
-- В окнах, запущенных от администратора, язык не переключается.
-- Поиск в «Пуске» проверен только с StartAllBack.
+- In the Windows Settings search box (Win+I), Left Alt+Shift does not work — use Ctrl+Shift there.
+- In windows running as administrator, the language does not switch.
+- Start menu search was only tested with StartAllBack.
 
-## Ещё
+## More
 
-- Правила для ИИ-агентов — [AGENTS.md](AGENTS.md).
-- Идеи на будущее — [docs/IDEAS.md](docs/IDEAS.md).
-- Лицензия — [The Unlicense](LICENSE): общественное достояние, можно использовать как угодно.
+- Rules for AI agents — [AGENTS.md](AGENTS.md).
+- Ideas for the future — [docs/IDEAS.md](docs/IDEAS.md).
+- License — [The Unlicense](LICENSE): public domain, use it however you like.

@@ -1,33 +1,32 @@
-﻿# Идеи на будущее
+# Ideas for the future
 
-Ничего из этого не обязательно. Делать, только если проект будет продолжаться.
+None of this is required. Only worth doing if the project continues.
 
-## Значок и меню
+## Icon and menu
 
-- [ ] **Значок по состоянию**. Значок меняется, например показывает, включён ли иврит в цикл.
-- [ ] **Подъём меню не в пикселях**. Сейчас `Config.MenuLift` — фиксированные пиксели.
-      Варианты: привязать меню к верхнему краю панели задач (`Screen.WorkingArea`),
-      чтобы оно всегда вставало ровно над ней; или задавать сдвиг в единицах,
-      зависящих от масштаба экрана (DPI).
-- [ ] **Цвет значка по теме Windows**. Белый на тёмной панели, тёмный на светлой —
-      читать тему из реестра (`SystemUsesLightTheme`) и перерисовывать при её смене.
-- [ ] **Меню не закрывается после клика по языку**. Чтобы поменять несколько галочек за раз.
-- [ ] **Окно в стиле Windows 11 вместо меню**. Тёмное, со скруглёнными углами,
-      как панель быстрых настроек. В WinForms это заметно больше кода.
-- [ ] **Значок у самого `.exe`**. Сейчас глобус рисуется только в трее; для файла
-      в Проводнике нужен `.ico` и ключ `/win32icon` у `csc.exe`.
-- [ ] **Скрытый способ выхода**. Пункта Exit нет намеренно. Если понадобится —
-      например, выход только по Shift+клику или через подтверждение.
+- [ ] **State-aware icon**. The icon changes, e.g. shows whether Hebrew is in the cycle.
+- [ ] **Menu offset not in pixels**. `Config.MenuLift` is currently fixed pixels.
+      Options: anchor the menu to the top edge of the taskbar (`Screen.WorkingArea`)
+      so it always sits right above it; or define the offset in DPI-dependent units.
+- [ ] **Icon color follows the Windows theme**. White on a dark taskbar, dark on a light one —
+      read the theme from the registry (`SystemUsesLightTheme`) and redraw when it changes.
+- [ ] **Menu stays open after clicking a language**. To toggle several check marks at once.
+- [ ] **Windows 11-style flyout instead of the menu**. Dark, rounded corners,
+      like the Quick Settings panel. Noticeably more code in WinForms.
+- [ ] **Icon for the `.exe` itself**. The globe is drawn only in the tray; a file icon
+      in Explorer needs an `.ico` and the `/win32icon` switch for `csc.exe`.
+- [ ] **Hidden way to exit**. There is no Exit item on purpose. If needed —
+      e.g. exit only on Shift+click or with a confirmation.
 
-## Переключение
+## Switching
 
-- [ ] **Поиск в «Параметрах» Windows**. Сейчас там Left Alt+Shift не работает.
-      Смотреть, как это решено в Switchy 2.4.0 (UWP/WinUI-окна, открытый код, MIT):
-      https://github.com/WoozyMasta/Switchy — менять только `Languages.SwitchTo`.
-- [ ] **Окна с правами администратора**. Запускать LangSwitcher с повышенными
-      правами через Планировщик заданий.
+- [ ] **Windows Settings search box**. Left Alt+Shift does not work there yet.
+      See how Switchy 2.4.0 handles it (UWP/WinUI windows, open source, MIT):
+      https://github.com/WoozyMasta/Switchy — change only `Languages.SwitchTo`.
+- [ ] **Windows running as administrator**. Run LangSwitcher elevated
+      via Task Scheduler.
 
-## Разработка
+## Development
 
-- [ ] **Современный C#**. Встроенный `csc.exe` понимает только C# 5. Если станет тесно —
-      поставить .NET SDK и перейти на современный C#.
+- [ ] **Modern C#**. The built-in `csc.exe` only supports C# 5. If that gets limiting —
+      install the .NET SDK and move to modern C#.

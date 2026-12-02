@@ -1,41 +1,41 @@
-﻿# AGENTS.md
+# AGENTS.md
 
-Правила для ИИ-агентов, работающих с этим проектом.
-Сначала прочитай [README.md](README.md): что делает программа, структура кода, где что менять, известные ограничения.
+Rules for AI agents working on this project.
+Read [README.md](README.md) first: what the app does, code layout, what to change where, known limitations.
 
-## Главное правило
+## Main rule
 
-Это маленький личный скрипт для одного человека, а не продукт. Держать код маленьким и простым.
-- Абстракции — только там, где они реально упрощают изменения. Никаких слоёв,
-  интерфейсов «на будущее», DI, фабрик и т. п.
-- Всё, что может захотеться поменять, — константой в `Config.cs`, в одном месте.
-- Способ переключения языка меняется только в `Languages.SwitchTo`.
-- Не добавлять функции, о которых не просили. Идеи на будущее — только в `docs/IDEAS.md`,
-  больше нигде; без запроса их не реализовывать.
-- Известные ограничения из README не «чинить» без запроса.
-- Документацию не раздувать: README — на один экран, без повторов между файлами.
+This is a small personal tool for one person, not a product. Keep the code small and simple.
+- Abstractions only where they genuinely make changes easier. No layers,
+  "future-proof" interfaces, DI, factories, etc.
+- Anything someone may want to change is a constant in `Config.cs`, in one place.
+- The language switching method changes only in `Languages.SwitchTo`.
+- Don't add features nobody asked for. Ideas for the future live only in `docs/IDEAS.md`,
+  nowhere else; don't implement them unless asked.
+- Don't "fix" the known limitations from the README unless asked.
+- Don't bloat the documentation: README fits on one screen, no duplication between files.
 
-## Жёсткие ограничения
+## Hard constraints
 
-- Windows 11 Home 23H2 (сборка 22631). Систему обновлять нельзя — решения должны работать на ней.
-- Без сторонних программ и библиотек. AutoHotkey не используем.
-- C# под встроенный .NET Framework 4.8, компилятор
-  `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe` — это **C# 5**:
-  нельзя `$"..."`, `?.`, `nameof`, `=>` у методов и свойств, `using static`.
-- Языковые настройки Windows не менять: только читать список языков и переключать активное окно.
-- Комментарии в коде — по-русски, коротко, о том «почему», а не «что».
+- Windows 11 Home 23H2 (build 22631). The OS must not be upgraded — solutions must work on it.
+- No third-party programs or libraries. No AutoHotkey.
+- C# on the built-in .NET Framework 4.8, compiler
+  `%WINDIR%\Microsoft.NET\Framework64\v4.0.30319\csc.exe` — that is **C# 5**:
+  no `$"..."`, `?.`, `nameof`, expression-bodied members (`=>`), `using static`.
+- Don't change Windows language settings: only read the language list and switch the active window.
+- Code comments are in Russian, short, about "why" rather than "what".
 
-## Сборка
+## Build
 
-- Все `.cs` в корне папки попадают в сборку — не класть сюда лишние `.cs` (тесты, черновики).
-- Не запускать `build.cmd` через инструмент, который ждёт конца вывода: из-за `start` в конце
-  команда может зависнуть. Вместо этого: `taskkill /im LangSwitcher.exe /f`, затем тот же вызов
-  `csc.exe`, что в `build.cmd`, затем запуск `.exe` отдельно (например, `Start-Process`).
+- Every `.cs` in the folder root goes into the build — don't put extra `.cs` files here (tests, drafts).
+- Don't run `build.cmd` through a tool that waits for output to end: because of `start` at the end
+  the command may hang. Instead: `taskkill /im LangSwitcher.exe /f`, then the same `csc.exe`
+  call as in `build.cmd`, then start the `.exe` separately (e.g. `Start-Process`).
 
-## Проверка
+## Testing
 
-- Нажатия, отправленные программно, хук игнорирует (`LLKHF_INJECTED`), поэтому сочетание
-  клавиш агент проверить не может — это проверяет пользователь вручную.
-- Внешний вид меню и значка можно проверить без экрана: временная программа вне папки проекта
-  через reflection создаёт `LangSwitcher.App` / вызывает `LangSwitcher.TrayIcon.Create`
-  и сохраняет результат в PNG (`DrawToBitmap`).
+- The hook ignores programmatically sent keystrokes (`LLKHF_INJECTED`), so an agent cannot test
+  the hotkey — the user tests it manually.
+- The menu and icon look can be checked without a screen: a temporary program outside the project
+  folder uses reflection to create `LangSwitcher.App` / call `LangSwitcher.TrayIcon.Create`
+  and saves the result to PNG (`DrawToBitmap`).
